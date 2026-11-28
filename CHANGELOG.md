@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+### Fixed
+
+- On Android, a return to the app no longer stays stuck behind the shield when another of the app's activities was on top, such as a plugin's PDF viewer or scanner. The shield went on that activity, but `releaseShield()` only cleared the activity that runs the app's screens, where the lock screen opens. The shield stayed up and showed the splash screen, and it took every tap. A release now closes any other shielded activity, so the lock screen beneath shows. Fading the shield there instead would have shown what was open before the lock.
+
 ## 1.0.1
 
 ### Fixed

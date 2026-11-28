@@ -43,6 +43,9 @@ object AppGuardController : Application.ActivityLifecycleCallbacks {
     private const val SETTLE_AFTER_PUBLICATION_MS = 300L
 
     private val policy = AppGuardPolicy()
+
+    /** Main thread only, like the lifecycle callbacks that fill it. */
+    private val shieldedScreens = ShieldedScreens<Activity>()
     private var registered = false
     private var startedActivities = 0
 
@@ -78,11 +81,19 @@ object AppGuardController : Application.ActivityLifecycleCallbacks {
     /**
      * Read on the PHP thread, so the publication count predates the tree the caller is about to
      * publish: a lock screen releases the shield from mount(), before its first render.
+     *
+     * [activity] runs the app's screens, so the lock screen opens there. A return can land on
+     * another of the app's activities, such as a PDF viewer opened over it, and the shield goes
+     * on that one. Fading it would show what was open before the lock, and leaving it would cover
+     * the app for good, so such an activity is closed, uncovering the lock screen beneath it.
      */
     fun releaseShield(activity: Activity) {
         synchronized(policy) { policy.releaseShield() }
         val publication = NativeUIBridge.treePublicationId.longValue
-        activity.runOnUiThread { removeShield(activity, publication) }
+        activity.runOnUiThread {
+            shieldedScreens.release(activity).forEach { it.finish() }
+            removeShield(activity, publication)
+        }
     }
 
     override fun onActivityStarted(activity: Activity) {
@@ -152,6 +163,7 @@ object AppGuardController : Application.ActivityLifecycleCallbacks {
         }
 
         decor.addView(shield, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        shieldedScreens.add(activity)
     }
 
     /**

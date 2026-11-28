@@ -1,5 +1,5 @@
 // Off-device checks for the plugin's Kotlin. NativePHP compiles src/ into the app itself;
-// this build unit tests the pure policy on the JVM and typechecks every source against android.jar.
+// this build unit tests the pure policy and shield bookkeeping on the JVM and typechecks every source against android.jar.
 plugins {
     kotlin("jvm") version "2.4.21"
 }
@@ -16,7 +16,7 @@ kotlin {
     sourceSets {
         main {
             kotlin.setSrcDirs(listOf("src"))
-            kotlin.include("**/AppGuardPolicy.kt")
+            kotlin.include("**/AppGuardPolicy.kt", "**/ShieldedScreens.kt")
         }
         test {
             kotlin.setSrcDirs(listOf("test"))
