@@ -71,8 +71,18 @@ final class AppGuardController {
     /// Fades the shield once a tree published after the release has slid into place, or after releaseTimeout.
     /// A lock screen releases the shield from mount(), before its first render, so fading at once would
     /// show the screen being locked until the lock screen's tree arrives.
+    ///
+    /// A return can land on a view controller presented over the app, such as a PDF viewer, while the lock
+    /// screen opens in the app's own screens beneath it. Fading the shield would show it unlocked, so a
+    /// release that lifts a shield first dismisses whatever is presented, uncovering the lock screen.
     func releaseShield() {
         policy.releaseShield()
+
+        if windows.contains(where: { $0.viewWithTag(Self.shieldTag) != nil }) {
+            for root in windows.compactMap(\.rootViewController) where root.presentedViewController != nil {
+                root.dismiss(animated: false)
+            }
+        }
 
         var released = false
         let release = { [weak self] in

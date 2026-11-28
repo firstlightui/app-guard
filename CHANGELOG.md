@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+### Fixed
+
+- On iOS, a return to the app no longer leaves a view controller presented over it, such as a plugin's PDF viewer, showing and usable once the lock screen releases the shield. The lock screen opened beneath it, so the document and its actions stayed reachable without unlocking until someone closed the viewer. A release that lifts a shield now dismisses whatever is presented over the app first, as Android closes such activities since 1.0.2.
+
 ## 1.0.2
 
 ### Fixed
