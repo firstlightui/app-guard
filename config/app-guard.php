@@ -53,7 +53,7 @@ return [
     | the system background, for a logo.
     |
     | The iOS app-switcher cover stays a blur. Android shows nothing there,
-    | because FLAG_SECURE blanks the app in the app switcher.
+    | because the privacy cover blanks the app in the app switcher.
     |
     */
 

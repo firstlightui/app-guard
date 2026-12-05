@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.TypedValue
@@ -23,7 +24,7 @@ fun appGuardInit(context: Context) {
 }
 
 /**
- * Owns lifecycle tracking, FLAG_SECURE and the return shield.
+ * Owns lifecycle tracking, the privacy cover and the return shield.
  *
  * Lifecycle callbacks run on the main thread. Bridge functions run on the PHP thread, so the policy is
  * guarded by its own lock and window work goes through runOnUiThread.
@@ -140,8 +141,14 @@ object AppGuardController : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityDestroyed(activity: Activity) {}
 
+    /**
+     * From Android 13 the cover only stops the recents snapshot, so screenshots still work, as on iOS.
+     * Older versions have no such switch and use FLAG_SECURE, which also blocks screenshots.
+     */
     private fun applySecureFlag(activity: Activity) {
-        if (privacyCoverEnabled) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            activity.setRecentsScreenshotEnabled(!privacyCoverEnabled)
+        } else if (privacyCoverEnabled) {
             activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         } else {
             activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)

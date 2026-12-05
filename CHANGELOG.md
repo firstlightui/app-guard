@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+### Changed
+
+- On Android 13 and later, the privacy cover no longer blocks screenshots and screen recording. It now stops Android from taking the app-switcher snapshot with `Activity.setRecentsScreenshotEnabled(false)` instead of setting `FLAG_SECURE`, so the app still shows blank in the app switcher, as it is blurred on iOS, while people can take screenshots as they can on iOS. Android 10 to 12 have no such switch and keep `FLAG_SECURE`, which still blocks screenshots there.
+
 ## 1.0.3
 
 ### Fixed

@@ -20,7 +20,8 @@ final class AppGuard
     public const array SHIELD_FITS = ['fill', 'center'];
 
     /**
-     * Hide app content in the app switcher: a blur on iOS, FLAG_SECURE on Android (which also blocks screenshots).
+     * Hide app content in the app switcher: a blur on iOS, no recents snapshot on Android 13 and later, and FLAG_SECURE
+     * on Android 10 to 12, which also blocks screenshots there.
      */
     public function setPrivacyCover(bool $enabled): bool
     {

@@ -9,7 +9,7 @@
             "name": "AppGuard.SetPrivacyCover",
             "ios": "AppGuardFunctions.SetPrivacyCover",
             "android": "dev.firstlightui.plugins.app_guard.AppGuardFunctions.SetPrivacyCover",
-            "description": "Hide app content in the app switcher: a blur on iOS, FLAG_SECURE on Android."
+            "description": "Hide app content in the app switcher: a blur on iOS, no recents snapshot on Android 13+, FLAG_SECURE on Android 10-12."
         },
         {
             "name": "AppGuard.SetShieldTimeout",
